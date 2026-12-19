@@ -1,0 +1,8 @@
+.env
+venv/
+workspace/*
+!workspace/.gitkeep
+__pycache__/
+*.py[cod]
+agent.log
+Prompt.txt
