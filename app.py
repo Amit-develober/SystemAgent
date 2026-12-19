@@ -312,8 +312,8 @@ def render_sidebar() -> None:
             <div class="brand">
                 <div class="brand-mark">✦</div>
                 <div>
-                    <div class="brand-name">Gemini Cowork</div>
-                    <div class="brand-sub">Your local task workspace</div>
+                    <div class="brand-name">SystemAgent</div>
+                    <div class="brand-sub">Your personal desktop assistant</div>
                 </div>
             </div>
             """,
@@ -341,7 +341,7 @@ def render_sidebar() -> None:
         st.markdown(
             """
             <div class="workspace-card">
-                <strong>Workspace protected</strong>
+                <strong>Local workspace</strong>
                 <span>Files stay inside the sandbox. Destructive actions
                 require confirmation in the terminal.</span>
             </div>
@@ -355,8 +355,8 @@ def render_header() -> None:
     st.markdown(
         """
         <div class="workspace-topbar">
-            <span>Workspace / Current task</span>
-            <span class="topbar-status">Gemini ready</span>
+            <span>SYSTEMAGENT  /  WORKSPACE</span>
+            <span class="topbar-status">Agent online</span>
         </div>
         <div class="workspace-heading">
             <div class="workspace-kicker">Gemini Cowork</div>
@@ -384,7 +384,7 @@ def render_task_cards() -> None:
 
     for row in range(0, len(tasks), 2):
         columns = st.columns(2)
-        for column, (icon, title, description) in zip(columns, tasks[row : row + 2]):
+        for column, (icon, title, description, prompt) in zip(columns, tasks[row : row + 2]):
             with column:
                 with st.container(border=True):
                     st.markdown(
@@ -396,7 +396,7 @@ def render_task_cards() -> None:
                         unsafe_allow_html=True,
                     )
                     if st.button("Use this task", key=f"task-{row}-{title}", use_container_width=True):
-                        st.session_state.pending_prompt = description
+                        st.session_state.pending_prompt = prompt
 
 
 def send_prompt(prompt: str) -> None:
@@ -434,14 +434,14 @@ def main() -> None:
         return
 
     for message in st.session_state.messages:
-        avatar = "✦" if message["role"] == "assistant" else "YOU"
+        avatar = "✦" if message["role"] == "assistant" else "🙂"
         with st.chat_message(message["role"], avatar=avatar):
             st.markdown(message["content"])
 
     if not st.session_state.messages:
         render_task_cards()
 
-    prompt = st.chat_input("Ask Gemini to do something...")
+    prompt = st.chat_input("Message SystemAgent…  (e.g. organise my workspace)")
     pending_prompt = st.session_state.pop("pending_prompt", None)
     prompt = prompt or pending_prompt
 
