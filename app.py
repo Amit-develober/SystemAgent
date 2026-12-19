@@ -156,9 +156,9 @@ def render_task_cards() -> None:
     )
     tasks = [
         ("⌁", "Explore your files", "See what is in your workspace and find the right file.", "List my workspace files"),
-        ("✎", "Capture a thought", "Save a quick note to your personal workspace.", "Take a note: "),
-        ("◎", "Research a topic", "Search the web and open a useful result.", "Search for "),
-        ("▣", "Open something", "Launch a supported app or a workspace file.", "Open "),
+        ("✎", "Capture a thought", "Save a quick note to your personal workspace.", "Take a note: Review my priorities today."),
+        ("◎", "Research a topic", "Search the web and open a useful result.",  "Search for Python productivity tips."),
+        ("▣", "Open something", "Launch a supported app or a workspace file.",  "Open Notepad"),
     ]
 
     for row in range(0, len(tasks), 2):
