@@ -341,9 +341,8 @@ def render_sidebar() -> None:
         st.markdown(
             """
             <div class="workspace-card">
-                <strong>Local workspace</strong>
-                <span>Files stay inside the sandbox. Destructive actions
-                require confirmation in the terminal.</span>
+                <strong>Workspace protected</strong>
+                <span>Your files stay inside the workspace. Sensitive actions are handled with safeguards.</span>
             </div>
             """,
             unsafe_allow_html=True,
@@ -359,10 +358,9 @@ def render_header() -> None:
             <span class="topbar-status">Agent online</span>
         </div>
         <div class="workspace-heading">
-            <div class="workspace-kicker">Gemini Cowork</div>
-            <h1>What can I help you with?</h1>
-            <p>Give me a goal. I'll choose the tools, complete the work,
-            and keep you in control.</p>
+            <div class="workspace-kicker">YOUR AI DESKTOP COMPANION</div>
+            <h1>Make your desktop<br>work smarter.</h1>
+            <p>Tell SystemAgent what you need. It can work with your files, capture notes, search the web, and open supported apps — while keeping you in control.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -376,10 +374,10 @@ def render_task_cards() -> None:
         unsafe_allow_html=True,
     )
     tasks = [
-        ("⌁", "Organize files", "List, create, and tidy files inside your workspace."),
-        ("✎", "Create a note", "Save a timestamped note for later."),
-        ("◉", "Research online", "Search the web and open a useful page."),
-        ("▣", "Open an app", "Launch an approved app or workspace file."),
+        ("⌁", "Explore your files", "See what is in your workspace and find the right file.", "List my workspace files"),
+        ("✎", "Capture a thought", "Save a quick note to your personal workspace.", "Take a note: "),
+        ("◎", "Research a topic", "Search the web and open a useful result.", "Search for "),
+        ("▣", "Open something", "Launch a supported app or a workspace file.", "Open "),
     ]
 
     for row in range(0, len(tasks), 2):
@@ -415,7 +413,7 @@ def send_prompt(prompt: str) -> None:
 def main() -> None:
     """Run the Streamlit application."""
     st.set_page_config(
-        page_title="Gemini Cowork",
+        page_title="SystemAgent",
         page_icon="✦",
         layout="wide",
         initial_sidebar_state="expanded",
